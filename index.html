@@ -131,18 +131,19 @@ img.group{
 }
 
 /* Gauntlet button (keeps outside app so it always remains visible) */
-#gauntletBtn{
-  position:fixed;
-  top:14px;
-  right:14px;
-  width:70px;
-  cursor:pointer;
-  z-index:99999;
-  transition:transform .2s, filter .25s;
-  filter:drop-shadow(0 0 10px rgba(255,215,0,0.8));
-  background:transparent;
-  border:0;
+#gauntletBtn {
+    position: fixed;
+    top: 20px;           /* Adjusted – aligns with header */
+    right: 25px;         /* Spaced away from scroll bar */
+    width: 70px;
+    cursor: pointer;
+    z-index: 99999;
+    transition: transform 0.2s, filter 0.25s;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
+
 #gauntletBtn img{ width:100%; display:block; }
 
 /* Snap/shake classes */
@@ -433,4 +434,5 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
 </body>
 </html>
+
 
