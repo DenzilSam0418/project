@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thanos Snap Effect</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #111;
+        color: white;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    .snap-item {
+        transition: opacity 0.8s ease;
+    }
+
+    .home-container, .contact-container, footer {
+        margin: 20px;
+        padding: 20px;
+        background: #222;
+        border-radius: 10px;
+    }
+
+    /* Gauntlet styling */
+    #gauntlet {
+        width: 150px;
+        height: 200px;
+        margin-top: 40px;
+        background-image: url("https://i.imgur.com/2yidYgU.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: inline-block;
+    }
+
+    /* Snap animation (shake) */
+    .snap-mode {
+        animation: shake 0.3s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(8deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(-8deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    /* Restore glow */
+    .restore-mode {
+        box-shadow: 0 0 25px 10px limegreen;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="home-container snap-item">
+    <p>lorem ipsum</p>
+</div>
+
+<div class="contact-container snap-item">
+    <p>hello everyone</p>
+</div>
+
+<footer class="snap-item">
+    <p>copy rights ©2024</p>
+</footer>
+
+<div id="gauntlet"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const gauntlet = document.getElementById("gauntlet");
+    const items = document.querySelectorAll(".snap-item");
+    let snapped = false;
+
+    gauntlet.addEventListener("click", () => {
+        if (!snapped) {
+            // === SNAP MODE ===
+            snapped = true;
+            gauntlet.classList.add("snap-mode");
+            gauntlet.classList.remove("restore-mode");
+
+            items.forEach(item => {
+                item.style.opacity = "0";
+                setTimeout(() => item.style.display = "none", 800);
+            });
+
+        } else {
+            // === RESTORE MODE ===
+            snapped = false;
+            gauntlet.classList.remove("snap-mode");
+            gauntlet.classList.add("restore-mode");
+
+            items.forEach(item => {
+                item.style.display = "block";
+                setTimeout(() => item.style.opacity = "1", 10);
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
